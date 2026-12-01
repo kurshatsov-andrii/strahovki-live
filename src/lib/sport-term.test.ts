@@ -8,23 +8,37 @@ import {
   sportMonths,
 } from "./insurance";
 
-// Тариф EUROINS: знахідка за групою ризику та віком = річна ціна; коротший строк — пропорційно місяцям.
-const coefficients = { group_age: { g1_a2: 377, g3_a2: 754 } };
+const coefficients = {
+  group_age: { g1_a2: 415, g2_a2: 456, g3_a2: 830, g4_a2: 1245, g1_a1: 415 },
+  group_age_term: {
+    g1_a2_1: 83, g1_a2_2: 124, g2_a2_1: 91, g2_a2_2: 137,
+    g3_a2_1: 166, g3_a2_2: 249, g4_a2_1: 249, g4_a2_2: 373,
+  },
+};
 const sportParams = (months: string, sport = "g1:bieg") => ({ sport, age: "a2", months });
 
 describe("sport insurance term (1 month – 1 year)", () => {
   it("prices one year at the full yearly tariff", () => {
-    expect(computePrice(1, coefficients, false, sportParams("12"), 1)).toBe(377);
+    expect(computePrice(1, coefficients, false, sportParams("12"), 1)).toBe(415);
   });
 
-  it("restores the old yearly price for athletics at age 30", () => {
-    expect(computePrice(1, coefficients, false, sportParams("12", "g3:lehka-atletyka"), 1)).toBe(754);
+  it("prices athletics at age 30 using the updated yearly tariff", () => {
+    expect(computePrice(1, coefficients, false, sportParams("12", "g3:lehka-atletyka"), 1)).toBe(830);
   });
 
-  it("prorates the yearly tariff by the number of months", () => {
-    expect(computePrice(1, coefficients, false, sportParams("1"), 1)).toBe(31.42);
-    expect(computePrice(1, coefficients, false, sportParams("3"), 1)).toBe(94.25);
-    expect(computePrice(1, coefficients, false, sportParams("6"), 1)).toBe(188.5);
+  it.each([
+    ["g1", "1", 83], ["g1", "2", 124], ["g1", "12", 415],
+    ["g2", "1", 91], ["g2", "2", 137], ["g2", "12", 456],
+    ["g3", "1", 166], ["g3", "2", 249], ["g3", "12", 830],
+    ["g4", "1", 249], ["g4", "2", 373], ["g4", "12", 1245],
+  ])("prices %s for %s months at %s UAH for ages 16–50", (group, months, price) => {
+    expect(computePrice(1, coefficients, false, sportParams(String(months), `${group}:sport`), 1)).toBe(price);
+  });
+
+  it("retains existing proration for unspecified terms and other ages", () => {
+    expect(computePrice(1, coefficients, false, sportParams("3"), 1)).toBe(103.75);
+    expect(computePrice(1, coefficients, false, sportParams("6"), 1)).toBe(207.5);
+    expect(computePrice(1, coefficients, false, { ...sportParams("1"), age: "a1" }, 1)).toBe(34.58);
   });
 
   it("keeps the term inside 1 month – 1 year", () => {
@@ -32,7 +46,7 @@ describe("sport insurance term (1 month – 1 year)", () => {
     expect(SPORT_MONTH_MAX).toBe(12);
     expect(sportMonths("24")).toBe(12);
     expect(sportMonths("0")).toBe(1);
-    expect(computePrice(1, coefficients, false, sportParams("24"), 1)).toBe(377);
+    expect(computePrice(1, coefficients, false, sportParams("24"), 1)).toBe(415);
   });
 
   it("offers every month from 1 to 12 in the calculator", () => {

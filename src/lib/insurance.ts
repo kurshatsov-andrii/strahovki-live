@@ -646,7 +646,7 @@ export const productConfigs: Record<ProductKey, ProductConfig> = {
       "Страхова сума: 35 000 грн",
       "Строк дії: від 1 місяця до 1 року",
       "Аматорський спорт",
-      "Ціна = річний тариф, для коротшого строку — пропорційно місяцям",
+      "Ціна залежить від віку, групи ризику та строку страхування",
     ],
     fields: [
       {
@@ -937,15 +937,23 @@ export function computePrice(
     }
   }
 
+  const months = sportMonths(params["months"]);
+  const termTariff = params["sport"] && params["months"]
+    ? coefficients["group_age_term"]?.[`${effective["group_age"]}_${months}`]
+    : undefined;
+  const hasTermTariff = typeof termTariff === "number" && Number.isFinite(termTariff);
+
   for (const [group, values] of Object.entries(coefficients ?? {})) {
+    if (group === "group_age_term" || (group === "group_age" && hasTermTariff)) continue;
     const selected = effective[group];
     if (!selected) continue;
 
     const factor = values?.[selected];
     if (typeof factor === "number" && Number.isFinite(factor)) price *= factor;
   }
+  if (hasTermTariff) price *= termTariff;
   if (perDay) price *= Math.max(1, days);
-  else if (params["months"]) price *= sportMonths(params["months"]) / 12;
+  else if (params["months"] && !hasTermTariff) price *= months / 12;
   return Math.round(price * 100) / 100;
 
 }
