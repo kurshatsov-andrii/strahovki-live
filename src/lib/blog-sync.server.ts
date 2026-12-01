@@ -26,6 +26,19 @@ export function slugify(input: string): string {
     .replace(/-+$/g, "");
 }
 
+export function createPostSlug(title: string, id: number): string {
+  const suffix = `-${id}`;
+  const budget = 40 - suffix.length;
+  const words = slugify(title).split("-").filter(Boolean);
+  let prefix = "";
+  for (const word of words) {
+    const candidate = prefix ? `${prefix}-${word}` : word;
+    if (candidate.length > budget) break;
+    prefix = candidate;
+  }
+  return `${prefix || "post"}${suffix}`;
+}
+
 function decodeEntities(value: string): string {
   return value
     .replace(/&nbsp;/g, " ")
@@ -111,7 +124,7 @@ export function parseChannelHtml(html: string, startDate = START_DATE): ParsedPo
       image_url: photoMatch?.[1] ?? null,
       source_url: `https://t.me/${CHANNEL}/${id}`,
       published_at: publishedAt,
-      slug: `${slugify(title) || "post"}-${id}`,
+      slug: createPostSlug(title, id),
     });
   }
 

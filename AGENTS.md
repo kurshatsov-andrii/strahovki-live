@@ -13,3 +13,4 @@
 - The standalone FAQ page reuses product FAQ arrays via src/content/faq.ts to keep answers consistent rather than maintain duplicate copy.
 - Sports tariffs store explicit group/age/month prices in `coefficients.group_age_term`; shared quote calculation prioritizes them over annual proration so short-term prices remain exact.
 - SEO metadata for articles is derived at read time with src/lib/seo-metadata.ts using editorial overrides and complete-sentence fallbacks; resolve collisions against published posts without modifying article content or stored records, so length limits never truncate a thought.
+- Generate new Telegram article slugs through createPostSlug, reserving space for the message ID and keeping whole words; synchronization inserts only unseen message IDs and never rewrites existing slugs, preserving indexed links.
