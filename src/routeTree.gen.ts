@@ -46,6 +46,7 @@ import { Route as StrahovkaVSlovachchynuRouteImport } from './routes/strahovka-v
 import { Route as StrahovkaVTurechchynuRouteImport } from './routes/strahovka-v-turechchynu'
 import { Route as StrahovkaVUhorshchynuRouteImport } from './routes/strahovka-v-uhorshchynu'
 import { Route as StrahovkaVYehypetRouteImport } from './routes/strahovka-v-yehypet'
+import { Route as StrahuvannyaVidNeshchasnyhVypadkivRouteImport } from './routes/strahuvannya-vid-neshchasnyh-vypadkiv'
 import { Route as TsinyRouteImport } from './routes/tsiny'
 import { Route as TurystychneStrahuvannyaRouteImport } from './routes/turystychne-strahuvannya'
 import { Route as VidhukyRouteImport } from './routes/vidhuky'
@@ -262,6 +263,12 @@ const StrahovkaVYehypetRoute = StrahovkaVYehypetRouteImport.update({
   path: '/strahovka-v-yehypet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StrahuvannyaVidNeshchasnyhVypadkivRoute =
+  StrahuvannyaVidNeshchasnyhVypadkivRouteImport.update({
+    id: '/strahuvannya-vid-neshchasnyh-vypadkiv',
+    path: '/strahuvannya-vid-neshchasnyh-vypadkiv',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TsinyRoute = TsinyRouteImport.update({
   id: '/tsiny',
   path: '/tsiny',
@@ -405,6 +412,7 @@ export interface FileRoutesByFullPath {
   '/strahovka-v-turechchynu': typeof StrahovkaVTurechchynuRoute
   '/strahovka-v-uhorshchynu': typeof StrahovkaVUhorshchynuRoute
   '/strahovka-v-yehypet': typeof StrahovkaVYehypetRoute
+  '/strahuvannya-vid-neshchasnyh-vypadkiv': typeof StrahuvannyaVidNeshchasnyhVypadkivRoute
   '/tsiny': typeof TsinyRoute
   '/turystychne-strahuvannya': typeof TurystychneStrahuvannyaRoute
   '/vidhuky': typeof VidhukyRoute
@@ -464,6 +472,7 @@ export interface FileRoutesByTo {
   '/strahovka-v-turechchynu': typeof StrahovkaVTurechchynuRoute
   '/strahovka-v-uhorshchynu': typeof StrahovkaVUhorshchynuRoute
   '/strahovka-v-yehypet': typeof StrahovkaVYehypetRoute
+  '/strahuvannya-vid-neshchasnyh-vypadkiv': typeof StrahuvannyaVidNeshchasnyhVypadkivRoute
   '/tsiny': typeof TsinyRoute
   '/turystychne-strahuvannya': typeof TurystychneStrahuvannyaRoute
   '/vidhuky': typeof VidhukyRoute
@@ -525,6 +534,7 @@ export interface FileRoutesById {
   '/strahovka-v-turechchynu': typeof StrahovkaVTurechchynuRoute
   '/strahovka-v-uhorshchynu': typeof StrahovkaVUhorshchynuRoute
   '/strahovka-v-yehypet': typeof StrahovkaVYehypetRoute
+  '/strahuvannya-vid-neshchasnyh-vypadkiv': typeof StrahuvannyaVidNeshchasnyhVypadkivRoute
   '/tsiny': typeof TsinyRoute
   '/turystychne-strahuvannya': typeof TurystychneStrahuvannyaRoute
   '/vidhuky': typeof VidhukyRoute
@@ -586,6 +596,7 @@ export interface FileRouteTypes {
     | '/strahovka-v-turechchynu'
     | '/strahovka-v-uhorshchynu'
     | '/strahovka-v-yehypet'
+    | '/strahuvannya-vid-neshchasnyh-vypadkiv'
     | '/tsiny'
     | '/turystychne-strahuvannya'
     | '/vidhuky'
@@ -645,6 +656,7 @@ export interface FileRouteTypes {
     | '/strahovka-v-turechchynu'
     | '/strahovka-v-uhorshchynu'
     | '/strahovka-v-yehypet'
+    | '/strahuvannya-vid-neshchasnyh-vypadkiv'
     | '/tsiny'
     | '/turystychne-strahuvannya'
     | '/vidhuky'
@@ -705,6 +717,7 @@ export interface FileRouteTypes {
     | '/strahovka-v-turechchynu'
     | '/strahovka-v-uhorshchynu'
     | '/strahovka-v-yehypet'
+    | '/strahuvannya-vid-neshchasnyh-vypadkiv'
     | '/tsiny'
     | '/turystychne-strahuvannya'
     | '/vidhuky'
@@ -766,6 +779,7 @@ export interface RootRouteChildren {
   StrahovkaVTurechchynuRoute: typeof StrahovkaVTurechchynuRoute
   StrahovkaVUhorshchynuRoute: typeof StrahovkaVUhorshchynuRoute
   StrahovkaVYehypetRoute: typeof StrahovkaVYehypetRoute
+  StrahuvannyaVidNeshchasnyhVypadkivRoute: typeof StrahuvannyaVidNeshchasnyhVypadkivRoute
   TsinyRoute: typeof TsinyRoute
   TurystychneStrahuvannyaRoute: typeof TurystychneStrahuvannyaRoute
   VidhukyRoute: typeof VidhukyRoute
@@ -1049,6 +1063,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StrahovkaVYehypetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/strahuvannya-vid-neshchasnyh-vypadkiv': {
+      id: '/strahuvannya-vid-neshchasnyh-vypadkiv'
+      path: '/strahuvannya-vid-neshchasnyh-vypadkiv'
+      fullPath: '/strahuvannya-vid-neshchasnyh-vypadkiv'
+      preLoaderRoute: typeof StrahuvannyaVidNeshchasnyhVypadkivRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tsiny': {
       id: '/tsiny'
       path: '/tsiny'
@@ -1251,6 +1272,8 @@ const rootRouteChildren: RootRouteChildren = {
   StrahovkaVTurechchynuRoute: StrahovkaVTurechchynuRoute,
   StrahovkaVUhorshchynuRoute: StrahovkaVUhorshchynuRoute,
   StrahovkaVYehypetRoute: StrahovkaVYehypetRoute,
+  StrahuvannyaVidNeshchasnyhVypadkivRoute:
+    StrahuvannyaVidNeshchasnyhVypadkivRoute,
   TsinyRoute: TsinyRoute,
   TurystychneStrahuvannyaRoute: TurystychneStrahuvannyaRoute,
   VidhukyRoute: VidhukyRoute,

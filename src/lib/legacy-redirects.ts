@@ -39,6 +39,7 @@ const CURRENT_PATHS = new Set([
   "/strahovka-dlia-studentiv-za-kordonom",
   "/strahovka-dlia-ditei-za-kordon",
   "/sportyvne-strahuvannya",
+  "/strahuvannya-vid-neshchasnyh-vypadkiv",
   "/sportyvne-strahuvannya-dlia-bihuniv",
   "/sportyvne-strahuvannya-dlia-velosypedystiv",
   "/sportyvne-strahuvannya-dlia-plavtsiv",

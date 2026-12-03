@@ -25,6 +25,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/zelena-karta", changefreq: "weekly", priority: "0.9" },
           { path: "/turystychne-strahuvannya", changefreq: "weekly", priority: "0.9" },
           { path: "/sportyvne-strahuvannya", changefreq: "weekly", priority: "0.9" },
+          { path: "/strahuvannya-vid-neshchasnyh-vypadkiv", changefreq: "weekly", priority: "0.9" },
           { path: "/blog", changefreq: "daily", priority: "0.8" },
           { path: "/blog/kategoriia/avtotsyvilka", changefreq: "weekly", priority: "0.7" },
           { path: "/blog/kategoriia/zelena-karta", changefreq: "weekly", priority: "0.7" },

@@ -19,6 +19,7 @@ export const navLinks = [
   { to: "/zelena-karta", label: "Зелена карта" },
   { to: "/turystychne-strahuvannya", label: "Туристичне" },
   { to: "/sportyvne-strahuvannya", label: "Спортивне" },
+  { to: "/strahuvannya-vid-neshchasnyh-vypadkiv", label: "ЩИТ" },
   { to: "/blog", label: "Блог" },
 ] as const;
 

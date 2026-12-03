@@ -31,7 +31,7 @@ describe("SEO metadata requirements", () => {
   });
   it("limits every static page title to 60 characters", () => {
     const items = routeMetadata();
-    expect(items.length).toBe(19);
+    expect(items.length).toBe(20);
     for (const item of items) expect(item.title.length, item.title).toBeLessThanOrEqual(60);
   });
   it("limits every static page description to 160 characters", () => {

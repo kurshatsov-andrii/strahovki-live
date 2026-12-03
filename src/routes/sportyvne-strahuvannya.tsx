@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProductPage } from "@/components/templates/product-page";
+import { ShieldPromoSection } from "@/components/sections/shield-promo";
 import { RaceCalendarSection } from "@/components/sections/race-calendar";
 import { SportAudiencesLinks } from "@/components/templates/sport-audience-page";
 import { products } from "@/content/site";
@@ -49,6 +50,7 @@ export const Route = createFileRoute("/sportyvne-strahuvannya")({
       extra={
         <>
           <SportAudiencesLinks />
+          <ShieldPromoSection />
           <RaceCalendarSection />
         </>
       }
