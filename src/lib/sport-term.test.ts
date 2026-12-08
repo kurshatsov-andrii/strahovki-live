@@ -49,20 +49,10 @@ describe("sport insurance term (1 month – 1 year)", () => {
     expect(computePrice(1, coefficients, false, sportParams("24"), 1)).toBe(415);
   });
 
-  it("offers every month from 1 to 12 in the calculator", () => {
+  it("offers only a one-year term in the calculator", () => {
     const field = productConfigs.sport.fields.find((f) => f.key === "months");
-    expect(field?.label).toBe("Строк дії");
-    expect(field?.options.map((o) => o.value)).toEqual([
-      "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12",
-    ]);
-    expect(field?.options[0]?.label).toBe("1 місяць");
-    expect(field?.options[1]?.label).toBe("2 місяці");
-    expect(field?.options[4]?.label).toBe("5 місяців");
-    expect(field?.options[11]?.label).toBe("12 місяців (1 рік)");
-  });
-
-  it("shows the new term range in the calculator notes", () => {
-    expect(productConfigs.sport.notes).toContain("Строк дії: від 1 місяця до 1 року");
+    expect(field?.options.map((o) => o.value)).toEqual(["12"]);
+    expect(productConfigs.sport.notes).toContain("Строк дії: 1 рік");
   });
 
   it("defaults the sport term to one year", () => {

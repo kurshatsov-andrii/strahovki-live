@@ -10,6 +10,14 @@ export type ApplicantField = {
 };
 
 export const sportApplicantFields: ApplicantField[] = [
+  {
+    name: "start_date",
+    label: "Початок дії полісу",
+    kind: "date",
+    dateMode: "future3m",
+    placeholder: "дд.мм.рррр",
+    hint: "Не в день оформлення: від завтра, після 18:00 — від післязавтра",
+  },
   { name: "last_name", label: "Прізвище", placeholder: "Куршацов" },
   { name: "first_name", label: "Ім'я", placeholder: "Андрій" },
   { name: "middle_name", label: "По батькові", placeholder: "Іванович" },
@@ -132,7 +140,7 @@ export const greenCardApplicantFields: ApplicantField[] = [
     kind: "date",
     dateMode: "future3m",
     placeholder: "дд.мм.рррр",
-    hint: "Від завтра і до 3 місяців наперед",
+    hint: "Від завтра (після 18:00 — від післязавтра) і до 3 місяців наперед",
   },
   { name: "last_name", label: "Прізвище страхувальника (латиницею)", placeholder: "Kurshatsov" },
   { name: "first_name", label: "Ім'я страхувальника (латиницею)", placeholder: "Andrii" },
@@ -221,7 +229,7 @@ export const autoApplicantFields: ApplicantField[] = [
     kind: "date",
     dateMode: "future3m",
     placeholder: "дд.мм.рррр",
-    hint: "Від завтра і до 3 місяців наперед",
+    hint: "Від завтра (після 18:00 — від післязавтра) і до 3 місяців наперед",
   },
   { name: "last_name", label: "Прізвище", placeholder: "Куршацов" },
   { name: "first_name", label: "Ім'я", placeholder: "Андрій" },

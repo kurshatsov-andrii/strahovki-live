@@ -530,10 +530,8 @@ function monthLabel(months: number): string {
   return `${months} місяців`;
 }
 
-export const sportTermOptions = Array.from({ length: SPORT_MONTH_MAX }, (_, i) => ({
-  value: String(i + 1),
-  label: monthLabel(i + 1),
-}));
+/** На сайті спортивне страхування оформлюється лише на 1 рік. */
+export const sportTermOptions = [{ value: String(SPORT_MONTH_MAX), label: monthLabel(SPORT_MONTH_MAX) }];
 
 /** Кількість місяців строку в межах дозволеного діапазону (1–12). */
 export function sportMonths(value: string | undefined): number {
@@ -644,7 +642,7 @@ export const productConfigs: Record<ProductKey, ProductConfig> = {
     usesDays: false,
     notes: [
       "Страхова сума: 35 000 грн",
-      "Строк дії: від 1 місяця до 1 року",
+      "Строк дії: 1 рік",
       "Аматорський спорт",
       "Ціна залежить від віку, групи ризику та строку страхування",
     ],

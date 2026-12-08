@@ -1,3 +1,4 @@
+import { isAllowedStartDate } from "./issue-schedule";
 import { z } from "zod";
 import {
   GREEN_CARD_RESTRICTED_VEHICLE_MESSAGE,
@@ -90,8 +91,19 @@ const optionalChildBirthDate = z
   .refine((value) => value === "" || isValidDate(value), "Некоректна дата. Формат: дд.мм.рррр")
   .optional();
 
+const START_DATE_MESSAGE = "Поліс не діє в день оформлення: дата від завтра (після 18:00 — від післязавтра) і не пізніше ніж через 3 місяці";
+
 export const sportLeadSchema = z
   .object({
+    start_date: z
+      .string()
+      .trim()
+      .min(1, "Вкажіть дату початку дії")
+      .refine((v) => isValidDate(v, { maxToday: false }), "Некоректна дата. Формат: дд.мм.рррр")
+      .refine((v) => {
+        const d = parseDMY(v);
+        return !!d && isAllowedStartDate(d);
+      }, START_DATE_MESSAGE),
     is_child: z.string().optional(),
     last_name: personNameField,
     first_name: personNameField,
@@ -192,15 +204,8 @@ export const greenCardLeadSchema = z
       .refine((v) => isValidDate(v, { maxToday: false }), "Некоректна дата. Формат: дд.мм.рррр")
       .refine((v) => {
         const d = parseDMY(v);
-        if (!d) return false;
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const min = new Date(today);
-        min.setDate(min.getDate() + 1);
-        const max = new Date(today);
-        max.setMonth(max.getMonth() + 3);
-        return d.getTime() >= min.getTime() && d.getTime() <= max.getTime();
-      }, "Дата має бути від завтра і не пізніше ніж через 3 місяці"),
+        return !!d && isAllowedStartDate(d);
+      }, START_DATE_MESSAGE),
     last_name: latinNameField,
     first_name: latinNameField,
     middle_name: latinOptionalText(100),
@@ -275,15 +280,8 @@ export const autoLeadSchema = z
       .refine((v) => isValidDate(v, { maxToday: false }), "Некоректна дата. Формат: дд.мм.рррр")
       .refine((v) => {
         const d = parseDMY(v);
-        if (!d) return false;
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const min = new Date(today);
-        min.setDate(min.getDate() + 1);
-        const max = new Date(today);
-        max.setMonth(max.getMonth() + 3);
-        return d.getTime() >= min.getTime() && d.getTime() <= max.getTime();
-      }, "Дата має бути від завтра і не пізніше ніж через 3 місяці"),
+        return !!d && isAllowedStartDate(d);
+      }, START_DATE_MESSAGE),
     last_name: personNameField,
     first_name: personNameField,
     middle_name: personNameField,

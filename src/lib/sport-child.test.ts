@@ -3,7 +3,12 @@ import { sportLeadSchema } from "@/lib/lead-validation";
 import { describeAllParams } from "@/lib/insurance";
 import { buildLeadMessage } from "@/lib/telegram.server";
 
+const future = new Date();
+future.setDate(future.getDate() + 10);
+const startDate = `${String(future.getDate()).padStart(2, "0")}.${String(future.getMonth() + 1).padStart(2, "0")}.${future.getFullYear()}`;
+
 const validAdult = {
+  start_date: startDate,
   last_name: "Куршацов",
   first_name: "Андрій",
   middle_name: "Іванович",
@@ -28,6 +33,12 @@ const validChild = {
 };
 
 describe("sport insurance for a child", () => {
+  it("rejects a sport policy starting today", () => {
+    const t = new Date();
+    const today = `${String(t.getDate()).padStart(2, "0")}.${String(t.getMonth() + 1).padStart(2, "0")}.${t.getFullYear()}`;
+    expect(sportLeadSchema.safeParse({ ...validAdult, start_date: today }).success).toBe(false);
+  });
+
   it("keeps the adult tax ID required for an ordinary application", () => {
     const result = sportLeadSchema.safeParse({ ...validAdult, tax_id: "" });
     expect(result.success).toBe(false);

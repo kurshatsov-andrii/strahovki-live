@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { IssueScheduleNotice } from "@/components/sections/issue-schedule-notice";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -245,6 +246,7 @@ export function InsuranceCalculator({
   return (
     <section id="calculator" className="bg-secondary/50 py-16 sm:py-20">
       <div className="container-page">
+        <IssueScheduleNotice className="mx-auto mb-8 max-w-2xl" />
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
             <Calculator className="size-4" /> Розрахунок онлайн
@@ -659,9 +661,9 @@ function LeadDialog({
   const [isChildPolicy, setIsChildPolicy] = useState(false);
   const detailedFields: ApplicantField[] = isSport
     ? [
-        ...sportApplicantFields.slice(0, 5),
+        ...sportApplicantFields.slice(0, 6),
         ...(isChildPolicy ? sportChildApplicantFields : []),
-        ...sportApplicantFields.slice(5),
+        ...sportApplicantFields.slice(6),
       ]
     : isGreenCard
       ? greenCardApplicantFields
@@ -751,6 +753,7 @@ function LeadDialog({
             {quote ? `${quote.company} — ${formatUah(quote.price)}` : ""}
           </DialogDescription>
         </DialogHeader>
+        <IssueScheduleNotice />
         <form
           noValidate
           className="space-y-4"

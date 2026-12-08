@@ -60,7 +60,7 @@ export function SportAudiencePage({ audience: a }: { audience: SportAudience }) 
       <PageHero
         eyebrow="Спортивне страхування"
         title={sportAudienceH1(a)}
-        subtitle={`Страховка для аматорського спорту: страхова сума 35 000 грн, строк від 1 місяця до 1 року, електронний поліс онлайн.`}
+        subtitle={`Страховка для аматорського спорту: страхова сума 35 000 грн, строк 1 рік, електронний поліс онлайн.`}
       />
       <section className="py-16">
         <div className="container-page">
@@ -75,7 +75,7 @@ export function SportAudiencePage({ audience: a }: { audience: SportAudience }) 
             <h2 className="pt-4 text-2xl font-bold text-foreground">Вартість страхування для {a.gen}</h2>
             <p>
               Ці види спорту належать до групи ризику 3С, тож річний поліс коштує від 830 грн
-              за рік; для віку 16–50 років на 1 місяць — 166 грн, на 2 місяці — 249 грн. Точну суму покаже
+              (вік 16–50 років). Поліс оформлюється на 1 рік. Точну суму покаже
               калькулятор на сторінці спортивного страхування.
             </p>
             <h2 className="pt-4 text-2xl font-bold text-foreground">Як оформити страховку онлайн</h2>

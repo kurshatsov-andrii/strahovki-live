@@ -1,3 +1,4 @@
+import { IssueScheduleNotice } from "@/components/sections/issue-schedule-notice";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -52,6 +53,7 @@ export function ShieldCalculator() {
 
   return (
     <section id="calculator" className="py-16">
+      <IssueScheduleNotice className="container-page mb-6 max-w-5xl" />
       <div className="container-page grid max-w-5xl gap-6 md:grid-cols-[1.1fr_1fr]">
         <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
           <h2 className="text-2xl font-extrabold">Калькулятор «ЩИТ»</h2>

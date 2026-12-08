@@ -1,3 +1,4 @@
+import { earliestStartDate, latestStartDate } from "@/lib/issue-schedule";
 import * as React from "react";
 import { format, parse, isValid } from "date-fns";
 import { uk } from "date-fns/locale";
@@ -33,11 +34,7 @@ export function rangeBounds(mode: DateRangeMode) {
   const today = startOfToday();
   if (mode === "past") return { fromDate: new Date(1900, 0, 1), toDate: today };
   if (mode === "future3m") {
-    const from = new Date(today);
-    from.setDate(from.getDate() + 1);
-    const to = new Date(today);
-    to.setMonth(to.getMonth() + 3);
-    return { fromDate: from, toDate: to };
+    return { fromDate: earliestStartDate(), toDate: latestStartDate() };
   }
   return { fromDate: new Date(1900, 0, 1), toDate: new Date(2100, 0, 1) };
 }
