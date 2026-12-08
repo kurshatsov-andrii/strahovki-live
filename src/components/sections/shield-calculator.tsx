@@ -65,7 +65,6 @@ export function ShieldCalculator() {
 
   return (
     <section id="calculator" className="py-16">
-      <IssueScheduleNotice className="container-page mb-6 max-w-5xl" />
       <div className="container-page grid max-w-5xl gap-6 md:grid-cols-[1.1fr_1fr]">
         <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
           <h2 className="text-2xl font-extrabold">Калькулятор «ЩИТ»</h2>
@@ -136,6 +135,7 @@ export function ShieldCalculator() {
         >
           <h3 className="text-xl font-bold">Оформити «ЩИТ»</h3>
           <p className="mt-1 text-sm text-muted-foreground">Залиште контакти — я перевірю умови й надішлю поліс на оплату.</p>
+          <IssueScheduleNotice className="mt-4" />
           <div className="mt-4 space-y-3">
             <div className="space-y-1"><Label htmlFor="shield-start">Початок дії полісу</Label><DateField id="shield-start" name="start_date" mode="future3m" value={startDate} onChange={setStartDate} placeholder="дд.мм.рррр" /></div>
             <div className="space-y-1"><Label htmlFor="shield-name">ПІБ</Label><Input id="shield-name" name="name" /></div>

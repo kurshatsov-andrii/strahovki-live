@@ -246,7 +246,6 @@ export function InsuranceCalculator({
   return (
     <section id="calculator" className="bg-secondary/50 py-16 sm:py-20">
       <div className="container-page">
-        <IssueScheduleNotice className="mx-auto mb-8 max-w-2xl" />
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
             <Calculator className="size-4" /> Розрахунок онлайн
