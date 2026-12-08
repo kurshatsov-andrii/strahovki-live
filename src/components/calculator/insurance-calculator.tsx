@@ -888,7 +888,7 @@ function LeadDialog({
                         mode={field.dateMode ?? "any"}
                         invalid={Boolean(errors[field.name])}
                         placeholder={field.placeholder ?? "дд.мм.рррр"}
-                        value={dateValues[field.name] ?? ""}
+                        value={dateValues[field.name] ?? (isTravelLead && field.name === "start_date" ? (params["date_from"] ?? "") : "")}
                         onChange={(value: string) => {
                           setDateValues((prev) => ({ ...prev, [field.name]: value }));
                           clearFieldError(field.name);

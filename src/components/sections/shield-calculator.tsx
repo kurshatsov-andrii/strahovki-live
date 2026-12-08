@@ -1,3 +1,13 @@
+import { DateField } from "@/components/ui/date-field";
+import { isAllowedStartDate } from "@/lib/issue-schedule";
+import { START_DATE_MESSAGE } from "@/lib/lead-validation";
+
+function parseStart(v: string): Date | null {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v);
+  if (!m) return null;
+  const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  return d.getDate() === Number(m[1]) ? d : null;
+}
 import { IssueScheduleNotice } from "@/components/sections/issue-schedule-notice";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
@@ -19,11 +29,12 @@ export function ShieldCalculator() {
   const [persons, setPersons] = useState(1);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const [startDate, setStartDate] = useState("");
   const price = shieldPrice(sum, { war, sport });
   const total = price * persons;
   const submitFn = useServerFn(submitLead);
   const mutation = useMutation({
-    mutationFn: (v: { name: string; phone: string; email: string; ages: string }) => {
+    mutationFn: (v: { name: string; phone: string; email: string; ages: string; start_date: string }) => {
       const options = [war && "Воєнні ризики", sport && "Активний спорт"].filter(Boolean).join(", ") || "без опцій";
       return submitFn({
         data: {
@@ -32,7 +43,7 @@ export function ShieldCalculator() {
           email: v.email,
           company: "ЄВРОІНС",
           price: total,
-          message: `ЩИТ (нещасні випадки): сума ${fmt(sum)} грн, ${options}, осіб: ${persons}, вік: ${v.ages || "не вказано"}`,
+          message: `ЩИТ (нещасні випадки): сума ${fmt(sum)} грн, ${options}, осіб: ${persons}, вік: ${v.ages || "не вказано"}, початок дії: ${v.start_date}`,
           params: {
             programme: "ЩИТ",
             insured_sum: String(sum),
@@ -40,6 +51,7 @@ export function ShieldCalculator() {
             active_sport: sport ? "так" : "ні",
             persons: String(persons),
             ages: v.ages,
+            start_date: v.start_date,
           },
         },
       });
@@ -107,7 +119,13 @@ export function ShieldCalculator() {
               phone: String(d.get("phone") ?? "").trim(),
               email: String(d.get("email") ?? "").trim(),
               ages: String(d.get("ages") ?? "").trim(),
+              start_date: startDate,
             };
+            const sd = parseStart(startDate);
+            if (!sd || !isAllowedStartDate(sd)) {
+              setError(START_DATE_MESSAGE);
+              return;
+            }
             if (v.name.length < 2 || v.phone.length < 6 || !/^\S+@\S+\.\S+$/.test(v.email)) {
               setError("Вкажіть ім'я, телефон і коректний email");
               return;
@@ -119,6 +137,7 @@ export function ShieldCalculator() {
           <h3 className="text-xl font-bold">Оформити «ЩИТ»</h3>
           <p className="mt-1 text-sm text-muted-foreground">Залиште контакти — я перевірю умови й надішлю поліс на оплату.</p>
           <div className="mt-4 space-y-3">
+            <div className="space-y-1"><Label htmlFor="shield-start">Початок дії полісу</Label><DateField id="shield-start" name="start_date" mode="future3m" value={startDate} onChange={setStartDate} placeholder="дд.мм.рррр" /></div>
             <div className="space-y-1"><Label htmlFor="shield-name">ПІБ</Label><Input id="shield-name" name="name" /></div>
             <div className="space-y-1"><Label htmlFor="shield-phone">Телефон (Viber)</Label><Input id="shield-phone" name="phone" type="tel" placeholder="+38 (0__) ___-__-__" /></div>
             <div className="space-y-1"><Label htmlFor="shield-email">Email</Label><Input id="shield-email" name="email" type="email" /></div>

@@ -288,6 +288,14 @@ export const autoApplicantFields: ApplicantField[] = [
 ];
 
 export const travelApplicantFields: ApplicantField[] = [
+  {
+    name: "start_date",
+    label: "Початок дії полісу",
+    kind: "date",
+    dateMode: "future3m",
+    placeholder: "дд.мм.рррр",
+    hint: "Зазвичай — дата виїзду. Від завтра (після 18:00 — від післязавтра)",
+  },
   { name: "last_name", label: "Прізвище", placeholder: "Куршацов" },
   { name: "first_name", label: "Ім'я", placeholder: "Андрій" },
   { name: "middle_name", label: "По батькові", placeholder: "Іванович" },

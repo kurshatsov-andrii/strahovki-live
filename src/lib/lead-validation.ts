@@ -91,7 +91,7 @@ const optionalChildBirthDate = z
   .refine((value) => value === "" || isValidDate(value), "Некоректна дата. Формат: дд.мм.рррр")
   .optional();
 
-const START_DATE_MESSAGE = "Поліс не діє в день оформлення: дата від завтра (після 18:00 — від післязавтра) і не пізніше ніж через 3 місяці";
+export const START_DATE_MESSAGE = "Поліс не діє в день оформлення: дата від завтра (після 18:00 — від післязавтра) і не пізніше ніж через 3 місяці";
 
 export const sportLeadSchema = z
   .object({
@@ -329,6 +329,15 @@ export const autoLeadSchema = z
   });
 
 export const travelLeadSchema = z.object({
+    start_date: z
+      .string()
+      .trim()
+      .min(1, "Вкажіть дату початку дії")
+      .refine((v) => isValidDate(v, { maxToday: false }), "Некоректна дата. Формат: дд.мм.рррр")
+      .refine((v) => {
+        const d = parseDMY(v);
+        return !!d && isAllowedStartDate(d);
+      }, START_DATE_MESSAGE),
   last_name: personNameField,
   first_name: personNameField,
   middle_name: personNameField,
