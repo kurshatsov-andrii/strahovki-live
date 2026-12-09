@@ -97,10 +97,10 @@ export function parseChannelHtml(html: string, startDate = START_DATE): ParsedPo
     const textMatch = block.match(/class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
     const photoMatch =
       block.match(
-        /tgme_widget_message_photo_wrap[^"]*"\s*style="background-image:url\('([^']+)'\)/,
+        /tgme_widget_message_photo_wrap[^"]*"[^>]*style="[^"]*background-image:url\(['"]?([^'")]+)['"]?\)/,
       ) ??
       block.match(
-        /link_preview_image"\s*style="background-image:url\('([^']+)'\)/,
+        /link_preview_image[^"]*"[^>]*style="[^"]*background-image:url\(['"]?([^'")]+)['"]?\)/,
       );
     if (!dateMatch || !postMatch || !textMatch) continue;
     const publishedAt = dateMatch[1] ?? "";

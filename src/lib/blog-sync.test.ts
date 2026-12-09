@@ -56,4 +56,11 @@ describe("new article addresses", () => {
     expect(inserted[0]?.slug.length).toBeLessThanOrEqual(40);
     expect(existing[0]?.slug).toBe(oldSlug);
   });
+
+  it("extracts photo URL when photo_wrap includes href and width before background-image", () => {
+    const html = `<div class="tgme_widget_message_wrap"><div data-post="strahovki_kh_ua/488"><a class="tgme_widget_message_photo_wrap 5244977795631359110" href="https://t.me/strahovki_kh_ua/488" style="width:800px;background-image:url('https://cdn4.telesco.pe/file/example.jpg')"></a><time datetime="2026-12-09T11:18:38+00:00"></time><div class="tgme_widget_message_text">Заголовок статті<br>Текст статті.</div></div></div>`;
+    const posts = parseChannelHtml(html);
+    expect(posts).toHaveLength(1);
+    expect(posts[0]?.image_url).toBe("https://cdn4.telesco.pe/file/example.jpg");
+  });
 });
