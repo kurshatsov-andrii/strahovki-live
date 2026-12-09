@@ -6,18 +6,13 @@ import { ContactFormSection } from "@/components/sections/contact";
 import { breadcrumbScript } from "@/lib/jsonld";
 import { useSiteSettings } from "@/hooks/use-site-settings";
 import { Phone, Send } from "lucide-react";
+import { Fragment, type ReactNode } from "react";
+import { findProductMentions } from "@/lib/blog-product-links";
 
 function formatDate(iso: string) {
   const d = new Date(iso);
   return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
 }
-
-const PRODUCT_LINKS: { pattern: RegExp; to: string }[] = [
-  { pattern: /автоцивілк[аиуою]|ОСЦПВ|ОСАГО/i, to: "/autostrahuvannya" },
-  { pattern: /зелен[аауої]\s+карт[ациуі]/i, to: "/zelena-karta" },
-  { pattern: /туристичн[аеомуі]+\s+страхуванн[яюі]/i, to: "/turystychne-strahuvannya" },
-  { pattern: /спортивн[аеомуі]+\s+страхуванн[яюі]/i, to: "/sportyvne-strahuvannya" },
-];
 
 type ContactLinks = { telegramUrl: string; phoneHref: string };
 
@@ -51,23 +46,40 @@ function linkifyContacts(text: string, links: ContactLinks) {
   });
 }
 
-function linkifyParagraph(text: string, linked: Set<string>, contactLinks: ContactLinks) {
-  for (const { pattern, to } of PRODUCT_LINKS) {
-    if (linked.has(to)) continue;
-    const match = text.match(pattern);
-    if (!match || match.index === undefined) continue;
-    linked.add(to);
-    return (
-      <>
-        {linkifyContacts(text.slice(0, match.index), contactLinks)}
-        <Link to={to} className="font-medium text-primary underline underline-offset-2 hover:text-primary/80">
-          {match[0]}
-        </Link>
-        {linkifyContacts(text.slice(match.index + match[0].length), contactLinks)}
-      </>
+function renderParagraph(text: string, linked: Set<string>, contactLinks: ContactLinks) {
+  const mentions = findProductMentions(text, linked);
+  if (mentions.length === 0) return linkifyContacts(text, contactLinks);
+
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+
+  mentions.forEach((mention, index) => {
+    if (mention.start > cursor) {
+      nodes.push(
+        <Fragment key={`before-${index}`}>
+          {linkifyContacts(text.slice(cursor, mention.start), contactLinks)}
+        </Fragment>,
+      );
+    }
+    nodes.push(
+      <Link
+        key={`product-${index}`}
+        to={mention.to}
+        className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+      >
+        {text.slice(mention.start, mention.end)}
+      </Link>,
+    );
+    cursor = mention.end;
+  });
+
+  if (cursor < text.length) {
+    nodes.push(
+      <Fragment key="after">{linkifyContacts(text.slice(cursor), contactLinks)}</Fragment>,
     );
   }
-  return linkifyContacts(text, contactLinks);
+
+  return nodes;
 }
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -172,7 +184,7 @@ function BlogPostPage() {
                     {line.slice(3)}
                   </h2>
                 ) : (
-                  <p key={i}>{linkifyParagraph(line, linked, contactLinks)}</p>
+                  <p key={i}>{renderParagraph(line, linked, contactLinks)}</p>
                 ),
               );
             })()}
