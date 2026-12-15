@@ -1,5 +1,9 @@
 /** Editorial summaries of published articles; original article content stays unchanged. */
 export const BLOG_SEO: Record<string, { title: string; description: string }> = {
+  "turystychne-strahuvannia-rizdvo-novyi-rik": {
+    title: "Туристичне страхування на Різдво та Новий рік за кордоном",
+    description: "Подорож на Різдво та Новий рік за кордон? Оформіть туристичне медичне страхування онлайн. Дізнайтеся про потрібні документи, покриття та отримання поліса.",
+  },
   "idete-za-kordon-u-zhovtni-ne-zabudte-pro-medychne-turystychne-strakhuv-478": {
     title: "Медичне страхування для поїздки за кордон у жовтні",
     description: "Що може покривати туристичне медичне страхування за кордоном і що перевірити перед оформленням: умови, франшизу, винятки та спортивні ризики.",

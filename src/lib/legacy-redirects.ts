@@ -60,7 +60,8 @@ const CURRENT_PATHS = new Set([
 
 // Popular old articles migrated to the new blog (same slug where possible).
 const EXACT: Record<string, string> = {
-  "/blog/rizdvo-ta-novyi-rik-za-kordonom-ne-489": "/blog/rizdvo-ta-novyi-rik-za-kordonom-ne",
+  "/blog/rizdvo-ta-novyi-rik-za-kordonom-ne-489": "/blog/turystychne-strahuvannia-rizdvo-novyi-rik",
+  "/blog/rizdvo-ta-novyi-rik-za-kordonom-ne": "/blog/turystychne-strahuvannia-rizdvo-novyi-rik",
   "/strahovka-na-yevronomery": "/avtotsyvilka-na-inozemni-nomera",
   "/docs-inozemni-nomera-ukraine": "/blog/docs-inozemni-nomera-ukraine",
   "/dtp-bez-polisa": "/blog/dtp-bez-polisa",

@@ -3,8 +3,9 @@ import { getLegacyRedirect } from "./legacy-redirects";
 
 describe("legacy redirects", () => {
   it("redirects only the renamed latest article and keeps other article URLs", () => {
-    expect(getLegacyRedirect("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne-489")).toBe("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne");
-    expect(getLegacyRedirect("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne")).toBeNull();
+    expect(getLegacyRedirect("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne-489")).toBe("/blog/turystychne-strahuvannia-rizdvo-novyi-rik");
+    expect(getLegacyRedirect("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne")).toBe("/blog/turystychne-strahuvannia-rizdvo-novyi-rik");
+    expect(getLegacyRedirect("/blog/turystychne-strahuvannia-rizdvo-novyi-rik")).toBeNull();
     expect(getLegacyRedirect("/blog/druzi-zamovliaite-strakhuvannia-u-488")).toBeNull();
   });
   it("keeps current pages", () => {
