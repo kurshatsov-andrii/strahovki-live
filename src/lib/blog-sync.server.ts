@@ -26,17 +26,29 @@ export function slugify(input: string): string {
     .replace(/-+$/g, "");
 }
 
-export function createPostSlug(title: string, id: number): string {
-  const suffix = `-${id}`;
-  const budget = 40 - suffix.length;
+export function createPostSlug(title: string, usedSlugs: ReadonlySet<string> = new Set()): string {
   const words = slugify(title).split("-").filter(Boolean);
-  let prefix = "";
-  for (const word of words) {
-    const candidate = prefix ? `${prefix}-${word}` : word;
-    if (candidate.length > budget) break;
-    prefix = candidate;
+  function withSuffix(suffix: string): string {
+    let prefix = "";
+    for (const word of words) {
+      const candidate = prefix ? `${prefix}-${word}` : word;
+      if (candidate.length > 40 - suffix.length) break;
+      prefix = candidate;
+    }
+    return `${prefix || "post"}${suffix}`;
   }
-  return `${prefix || "post"}${suffix}`;
+  let slug = withSuffix("");
+  for (let index = 1; usedSlugs.has(slug); index++) {
+    let value = index;
+    let letters = "";
+    while (value > 0) {
+      value--;
+      letters = String.fromCharCode(97 + (value % 26)) + letters;
+      value = Math.floor(value / 26);
+    }
+    slug = withSuffix(`-${letters}`);
+  }
+  return slug;
 }
 
 function decodeEntities(value: string): string {
@@ -124,7 +136,7 @@ export function parseChannelHtml(html: string, startDate = START_DATE): ParsedPo
       image_url: photoMatch?.[1] ?? null,
       source_url: `https://t.me/${CHANNEL}/${id}`,
       published_at: publishedAt,
-      slug: createPostSlug(title, id),
+      slug: createPostSlug(title),
     });
   }
 
@@ -188,7 +200,7 @@ export async function syncBlogFromTelegram(): Promise<{ synced: number; total: n
   const supabase = adminClient();
   const { data: existing, error: readError } = await supabase
     .from("blog_posts")
-    .select("telegram_message_id, image_url");
+    .select("telegram_message_id, image_url, slug");
   if (readError) throw new Error(readError.message);
 
   const known = new Map((existing ?? []).map((r) => [r.telegram_message_id, r.image_url]));
@@ -214,6 +226,11 @@ export async function syncBlogFromTelegram(): Promise<{ synced: number; total: n
   }
 
   const fresh = posts.filter((p) => !known.has(p.telegram_message_id));
+  const usedSlugs = new Set((existing ?? []).map((r) => r.slug));
+  for (const post of fresh) {
+    post.slug = createPostSlug(post.title, usedSlugs);
+    usedSlugs.add(post.slug);
+  }
   if (fresh.length > 0) {
     const { error } = await supabase.from("blog_posts").insert(fresh);
     if (error) throw new Error(error.message);

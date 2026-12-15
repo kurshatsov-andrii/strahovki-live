@@ -15,23 +15,31 @@ afterEach(() => {
 });
 
 describe("new article addresses", () => {
-  it("limits new slugs to 40 characters including the unique ID", () => {
+  it("limits new slugs to 40 characters without appending a message ID", () => {
     const title = "Туристична страховка для подорожей за кордон та оформлення онлайн";
-    for (const id of [1, 123, 1234567890]) {
-      const slug = createPostSlug(title, id);
-      expect(slug.length).toBeLessThanOrEqual(40);
-      expect(slug).toMatch(new RegExp(`-${id}$`));
-    }
-    expect(createPostSlug(title, 123)).toBe("turystychna-strakhovka-dlia-123");
-    expect(createPostSlug("😀", 12)).toBe("post-12");
+    expect(createPostSlug(title)).toBe("turystychna-strakhovka-dlia-podorozhei");
+    expect(createPostSlug(title).length).toBeLessThanOrEqual(40);
+    expect(createPostSlug("😀")).toBe("post");
   });
 
-  it("uses short unique addresses when parsing new Telegram articles", () => {
+  it("resolves duplicate titles using letters, within the length limit", () => {
+    const title = "Туристична страховка для подорожей за кордон та оформлення онлайн";
+    const used = new Set<string>();
+    for (let index = 0; index < 30; index++) {
+      const slug = createPostSlug(title, used);
+      expect(used.has(slug)).toBe(false);
+      expect(slug.length).toBeLessThanOrEqual(40);
+      expect(slug).not.toMatch(/-\d+$/);
+      used.add(slug);
+    }
+  });
+
+  it("parses new Telegram articles without a message ID in their addresses", () => {
     const title = "Автоцивілка для автомобілів з іноземною реєстрацією";
     const posts = parseChannelHtml(channelPost(500, title) + channelPost(501, title));
     expect(posts).toHaveLength(2);
-    expect(posts[0]?.slug).toBe("avtotsyvilka-dlia-avtomobiliv-z-500");
-    expect(posts[1]?.slug).toBe("avtotsyvilka-dlia-avtomobiliv-z-501");
+    expect(posts[0]?.slug).toBe("avtotsyvilka-dlia-avtomobiliv-z");
+    expect(posts[1]?.slug).toBe(posts[0]?.slug);
   });
 
   it("leaves all existing addresses unchanged during synchronization", async () => {
@@ -54,7 +62,26 @@ describe("new article addresses", () => {
     expect(inserted).toHaveLength(1);
     expect(inserted[0]?.telegram_message_id).toBe(501);
     expect(inserted[0]?.slug.length).toBeLessThanOrEqual(40);
+    expect(inserted[0]?.slug).not.toMatch(/-\d+$/);
     expect(existing[0]?.slug).toBe(oldSlug);
+  });
+
+  it("avoids addresses already used by existing articles and the same batch", async () => {
+    const title = "Нова туристична страховка";
+    const base = createPostSlug(title);
+    const existing = [{ telegram_message_id: 500, image_url: null, slug: base }];
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    const select = vi.fn().mockResolvedValue({ data: existing, error: null });
+    mocks.createClient.mockReturnValue({ from: vi.fn(() => ({ select, insert })) });
+    vi.stubEnv("SUPABASE_URL", "https://example.invalid");
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-only");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
+      channelPost(501, title) + channelPost(502, title),
+    )));
+    expect(await syncBlogFromTelegram()).toEqual({ synced: 2, total: 2 });
+    const inserted = insert.mock.calls[0]?.[0] as { slug: string }[];
+    expect(inserted.map((post) => post.slug)).toEqual([`${base}-a`, `${base}-b`]);
+    expect(existing[0]?.slug).toBe(base);
   });
 
   it("extracts photo URL when photo_wrap includes href and width before background-image", () => {

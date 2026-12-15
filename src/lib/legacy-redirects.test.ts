@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import { getLegacyRedirect } from "./legacy-redirects";
 
 describe("legacy redirects", () => {
+  it("redirects only the renamed latest article and keeps other article URLs", () => {
+    expect(getLegacyRedirect("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne-489")).toBe("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne");
+    expect(getLegacyRedirect("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne")).toBeNull();
+    expect(getLegacyRedirect("/blog/druzi-zamovliaite-strakhuvannia-u-488")).toBeNull();
+  });
   it("keeps current pages", () => {
     expect(getLegacyRedirect("/zelena-karta")).toBeNull();
     expect(getLegacyRedirect("/blog/some-post")).toBeNull();

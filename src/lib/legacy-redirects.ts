@@ -60,6 +60,7 @@ const CURRENT_PATHS = new Set([
 
 // Popular old articles migrated to the new blog (same slug where possible).
 const EXACT: Record<string, string> = {
+  "/blog/rizdvo-ta-novyi-rik-za-kordonom-ne-489": "/blog/rizdvo-ta-novyi-rik-za-kordonom-ne",
   "/strahovka-na-yevronomery": "/avtotsyvilka-na-inozemni-nomera",
   "/docs-inozemni-nomera-ukraine": "/blog/docs-inozemni-nomera-ukraine",
   "/dtp-bez-polisa": "/blog/dtp-bez-polisa",
@@ -89,6 +90,7 @@ const RULES: Array<[RegExp, string]> = [
 export function getLegacyRedirect(pathname: string): string | null {
   let path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
   if (CURRENT_PATHS.has(path)) return null;
+  if (EXACT[path]) return EXACT[path];
   if (
     path.startsWith("/blog/") ||
     path.startsWith("/strahuvannya/") ||
@@ -107,7 +109,6 @@ export function getLegacyRedirect(pathname: string): string | null {
   // except old WordPress uploads.
   if (!path.startsWith("/wp-") && /\.[a-z0-9]{2,5}$/.test(path)) return null;
 
-  if (EXACT[path]) return EXACT[path];
   if (path === "/ru") return "/";
   for (const [re, target] of RULES) if (re.test(path)) return target;
   return "/";
