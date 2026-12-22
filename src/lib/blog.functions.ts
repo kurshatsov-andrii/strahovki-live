@@ -10,6 +10,8 @@ export type BlogPost = {
   image_url: string | null;
   source_url: string | null;
   published_at: string;
+  seo_title?: string | null;
+  seo_description?: string | null;
 };
 
 export const listBlogPosts = createServerFn({ method: "GET" }).handler(async (): Promise<BlogPost[]> => {

@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
+import { AdminBlogTab } from "@/components/sections/admin-blog";
 import {
   Select,
   SelectContent,
@@ -42,6 +43,10 @@ import {
 } from "@/lib/insurance";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  validateSearch: (search: Record<string, unknown>): { tab?: string; articlesPage?: number } => ({
+    ...(typeof search["tab"] === "string" ? { tab: search["tab"] } : {}),
+    ...(typeof search["articlesPage"] === "number" ? { articlesPage: search["articlesPage"] } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Адмінпанель — Страховки" },
@@ -60,6 +65,8 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 function AdminPage() {
   const navigate = useNavigate();
+  const search = Route.useSearch();
+  const navigateSearch = Route.useNavigate();
   const queryClient = useQueryClient();
   const isAdminFn = useServerFn(getIsAdmin);
   const access = useQuery({ queryKey: ["is-admin"], queryFn: () => isAdminFn() });
@@ -99,7 +106,7 @@ function AdminPage() {
         <div>
           <h1 className="text-3xl font-extrabold">Адмінпанель</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Заявки клієнтів, тарифи страхових компаній і контактні дані сайту.
+            Заявки клієнтів, статті блогу, тарифи страхових компаній і контактні дані сайту.
           </p>
         </div>
         <Button variant="outline" onClick={signOut}>
@@ -107,9 +114,10 @@ function AdminPage() {
         </Button>
       </div>
 
-      <Tabs defaultValue="leads" className="mt-8">
-        <TabsList>
+      <Tabs value={["leads", "articles", "tariffs", "settings"].includes(search.tab ?? "") ? (search.tab ?? "leads") : "leads"} onValueChange={(tab) => void navigateSearch({ search: (previous) => ({ ...previous, tab }) })} className="mt-8">
+        <TabsList className="h-auto flex-wrap">
           <TabsTrigger value="leads">Заявки</TabsTrigger>
+          <TabsTrigger value="articles">Статті</TabsTrigger>
           <TabsTrigger value="tariffs">Тарифи</TabsTrigger>
           <TabsTrigger value="settings">Налаштування</TabsTrigger>
         </TabsList>
@@ -118,6 +126,9 @@ function AdminPage() {
         </TabsContent>
         <TabsContent value="tariffs" className="mt-6">
           <TariffsTab />
+        </TabsContent>
+        <TabsContent value="articles" className="mt-6">
+          <AdminBlogTab page={Math.max(0, Math.min(100000, Math.floor(search.articlesPage ?? 0)))} onPageChange={(articlesPage) => void navigateSearch({ search: (previous) => ({ ...previous, articlesPage }) })} />
         </TabsContent>
         <TabsContent value="settings" className="mt-6">
           <SettingsTab />

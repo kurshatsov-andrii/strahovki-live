@@ -1,5 +1,5 @@
 import { CtaCallSection } from "@/components/sections/cta-call";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { getBlogPost } from "@/lib/blog.functions";
 import { Button } from "@/components/ui/button";
 import { ContactFormSection } from "@/components/sections/contact";
@@ -86,8 +86,11 @@ export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
     const post = await getBlogPost({ data: { slug: params.slug } });
     if (!post) throw notFound();
+    if (post.slug !== params.slug) throw redirect({ to: "/blog/$slug", params: { slug: post.slug }, statusCode: 301 });
     return post;
   },
+  errorComponent: () => <div className="container-page py-16">Не вдалося завантажити статтю. Оновіть сторінку.</div>,
+  notFoundComponent: () => <div className="container-page py-16">Статтю не знайдено. <Link to="/blog">Перейти до блогу</Link></div>,
   head: ({ params, loaderData }) => {
     const url = `https://strahovki.kh.ua/blog/${params.slug}`;
     const title = loaderData?.seo.title ?? "Стаття недоступна — Страховки";

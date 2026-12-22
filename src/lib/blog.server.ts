@@ -3,7 +3,7 @@ import type { Database } from "@/integrations/supabase/types";
 import type { BlogPost } from "@/lib/blog.functions";
 import { syncBlogFromTelegram } from "@/lib/blog-sync.server";
 
-const SELECT = "slug, title, description, content, image_url, source_url, published_at";
+const SELECT = "slug, title, description, content, image_url, source_url, published_at, seo_title, seo_description";
 
 function publicClient() {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
@@ -33,12 +33,15 @@ export async function fetchPosts(): Promise<BlogPost[]> {
 }
 
 export async function fetchPost(slug: string): Promise<BlogPost | null> {
-  const { data, error } = await publicClient()
+  const client = publicClient();
+  const { data: alias, error: aliasError } = await client.from("blog_slug_history")
+    .select("blog_post_id").eq("slug", slug).maybeSingle();
+  if (aliasError) throw new Error(aliasError.message);
+  const query = client
     .from("blog_posts")
     .select(SELECT)
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .maybeSingle();
+    .eq("is_published", true);
+  const { data, error } = await (alias ? query.eq("id", alias.blog_post_id) : query.eq("slug", slug)).maybeSingle();
   if (error) throw new Error(error.message);
   return (data as BlogPost | null) ?? null;
 }

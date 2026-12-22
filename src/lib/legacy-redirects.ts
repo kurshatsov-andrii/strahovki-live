@@ -89,6 +89,10 @@ const RULES: Array<[RegExp, string]> = [
   [/privacy|policy/, "/privacy"],
 ];
 
+export function getReservedBlogSlugs(): string[] {
+  return Object.keys(EXACT).filter((path) => path.startsWith("/blog/")).map((path) => path.slice(6));
+}
+
 export function getLegacyRedirect(pathname: string): string | null {
   let path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
   if (CURRENT_PATHS.has(path)) return null;

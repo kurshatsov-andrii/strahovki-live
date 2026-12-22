@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { getReservedBlogSlugs } from "./legacy-redirects";
 
 const CHANNEL = "strahovki_kh_ua";
 const CHANNEL_URL = `https://t.me/s/${CHANNEL}`;
@@ -226,7 +227,9 @@ export async function syncBlogFromTelegram(): Promise<{ synced: number; total: n
   }
 
   const fresh = posts.filter((p) => !known.has(p.telegram_message_id));
-  const usedSlugs = new Set((existing ?? []).map((r) => r.slug));
+  const { data: aliases, error: aliasError } = await supabase.from("blog_slug_history").select("slug");
+  if (aliasError) throw new Error(aliasError.message);
+  const usedSlugs = new Set([...getReservedBlogSlugs(), ...(existing ?? []).map((r) => r.slug), ...(aliases ?? []).map((r) => r.slug)]);
   for (const post of fresh) {
     post.slug = createPostSlug(post.title, usedSlugs);
     usedSlugs.add(post.slug);
