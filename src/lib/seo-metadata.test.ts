@@ -23,6 +23,14 @@ function routeMetadata() {
 }
 
 describe("SEO metadata requirements", () => {
+  it("uses the approved metadata for the article about insurance payouts after an accident", () => {
+    const slug = "otrymaty-strakhovu-vyplatu-pyslia-dtp";
+    const item = buildBlogMetadata([{ slug, title: "", description: "", content: "" }]).get(slug);
+    expect(item).toEqual({
+      title: "Як отримати страхову виплату після ДТП: 7 кроків",
+      description: "7 кроків для отримання виплати за Автоцивілкою після ДТП: строки повідомлення страхової, подання заяви, огляд авто, вибір СТО та виплата коштів.",
+    });
+  });
   it("keeps editorial article titles within 60 characters", () => {
     for (const item of Object.values(BLOG_SEO)) expect(item.title.length, item.title).toBeLessThanOrEqual(60);
   });

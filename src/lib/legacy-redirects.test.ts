@@ -6,6 +6,8 @@ describe("legacy redirects", () => {
     expect(getLegacyRedirect("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne-489")).toBe("/blog/turystychne-strahuvannia-rizdvo-novyi-rik");
     expect(getLegacyRedirect("/blog/rizdvo-ta-novyi-rik-za-kordonom-ne")).toBe("/blog/turystychne-strahuvannia-rizdvo-novyi-rik");
     expect(getLegacyRedirect("/blog/turystychne-strahuvannia-rizdvo-novyi-rik")).toBeNull();
+    expect(getLegacyRedirect("/blog/iak-otrymaty-strakhovu-vyplatu-pyslia")).toBe("/blog/otrymaty-strakhovu-vyplatu-pyslia-dtp");
+    expect(getLegacyRedirect("/blog/otrymaty-strakhovu-vyplatu-pyslia-dtp")).toBeNull();
     expect(getLegacyRedirect("/blog/druzi-zamovliaite-strakhuvannia-u-488")).toBeNull();
   });
   it("keeps current pages", () => {

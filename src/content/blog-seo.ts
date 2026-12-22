@@ -1,5 +1,9 @@
 /** Editorial summaries of published articles; original article content stays unchanged. */
 export const BLOG_SEO: Record<string, { title: string; description: string }> = {
+  "otrymaty-strakhovu-vyplatu-pyslia-dtp": {
+    title: "Як отримати страхову виплату після ДТП: 7 кроків",
+    description: "7 кроків для отримання виплати за Автоцивілкою після ДТП: строки повідомлення страхової, подання заяви, огляд авто, вибір СТО та виплата коштів.",
+  },
   "turystychne-strahuvannia-rizdvo-novyi-rik": {
     title: "Туристичне страхування на Різдво та Новий рік за кордоном",
     description: "Подорож на Різдво та Новий рік за кордон? Оформіть туристичне медичне страхування онлайн. Дізнайтеся про потрібні документи, покриття та отримання поліса.",
