@@ -23,12 +23,15 @@ export type Database = {
           image_url: string | null
           is_published: boolean
           published_at: string
+          seo_description: string | null
+          seo_title: string | null
           slug: string
           source_url: string | null
           telegram_message_id: number
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -37,6 +40,8 @@ export type Database = {
           image_url?: string | null
           is_published?: boolean
           published_at: string
+          seo_description?: string | null
+          seo_title?: string | null
           slug: string
           source_url?: string | null
           telegram_message_id: number
@@ -51,6 +56,8 @@ export type Database = {
           image_url?: string | null
           is_published?: boolean
           published_at?: string
+          seo_description?: string | null
+          seo_title?: string | null
           slug?: string
           source_url?: string | null
           telegram_message_id?: number
@@ -58,6 +65,30 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      blog_slug_history: {
+        Row: {
+          blog_post_id: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          blog_post_id: string
+          slug: string
+        }
+        Update: {
+          blog_post_id?: string
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blog_slug_history_blog_post_id_fkey"
+            columns: ["blog_post_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       leads: {
         Row: {
@@ -68,13 +99,14 @@ export type Database = {
           id: string
           message: string | null
           name: string
-          params: Json
+          params: NonNullable<Json>
           phone: string
           price: number | null
           product: Database["public"]["Enums"]["insurance_product"] | null
           status: Database["public"]["Enums"]["lead_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           company?: string | null
@@ -83,7 +115,7 @@ export type Database = {
           id?: string
           message?: string | null
           name: string
-          params?: Json
+          params?: NonNullable<Json>
           phone: string
           price?: number | null
           product?: Database["public"]["Enums"]["insurance_product"] | null
@@ -98,7 +130,7 @@ export type Database = {
           id?: string
           message?: string | null
           name?: string
-          params?: Json
+          params?: NonNullable<Json>
           phone?: string
           price?: number | null
           product?: Database["public"]["Enums"]["insurance_product"] | null
@@ -121,6 +153,7 @@ export type Database = {
           viber_url: string
           working_hours: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           email?: string
@@ -152,7 +185,7 @@ export type Database = {
       tariffs: {
         Row: {
           base_price: number
-          coefficients: Json
+          coefficients: NonNullable<Json>
           company: string
           created_at: string
           id: string
@@ -163,9 +196,10 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           base_price: number
-          coefficients?: Json
+          coefficients?: NonNullable<Json>
           company: string
           created_at?: string
           id?: string
@@ -178,7 +212,7 @@ export type Database = {
         }
         Update: {
           base_price?: number
-          coefficients?: Json
+          coefficients?: NonNullable<Json>
           company?: string
           created_at?: string
           id?: string
@@ -198,6 +232,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
